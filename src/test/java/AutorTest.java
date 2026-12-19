@@ -2,6 +2,7 @@
 import com.pallol.novela.bean.UsuarioBean;
 import com.pallol.novela.entities.Novela;
 import com.pallol.novela.entities.Usuario;
+import com.pallol.novela.util.ConfiguracionLocal;
 import org.junit.Assert;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -22,8 +23,8 @@ public class AutorTest {
         UsuarioBean usuarioBean = new UsuarioBean();
 
         Usuario usuario = new Usuario();
-        usuario.setCodigo("pallol");
-        usuario.setContrasena("1");
+        usuario.setCodigo(ConfiguracionLocal.requerida("NOVELA_TEST_USER"));
+        usuario.setContrasena(ConfiguracionLocal.requerida("NOVELA_TEST_PASSWORD"));
 
         usuarioBean.setUsuario(usuario);
         String paginaDestino = usuarioBean.iniciaSesion();
@@ -36,7 +37,7 @@ public class AutorTest {
         System.out.println("Su rol es: " +  usuarioBean.getRol().getNombre());
         
         usuarioBean.muestraNovelasDetalleUsuario(usuarioBean.getUsuario().getUsuarioId());
-        System.out.println("Novelas del Usuario:\n ");
+
         for (Novela novela : usuarioBean.getLstNovela()) {
             System.out.println(novela.getNombre() + "\n");
         }
@@ -45,7 +46,7 @@ public class AutorTest {
     @Test
     public void pruebaCorreo(){
         Usuario usuario = new Usuario();
-        usuario.setCodigo("jorgepallol1@gmail.com");
+        usuario.setCodigo("prueba@example.invalid");
         UsuarioBean usuarioBean = new UsuarioBean();
         usuarioBean.setUsuario(usuario);
 //        usuarioBean.enviaCodigoContrasena();
