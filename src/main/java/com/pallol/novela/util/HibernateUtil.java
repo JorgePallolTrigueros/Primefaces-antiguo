@@ -20,12 +20,13 @@ public class HibernateUtil {
     
     static {
         try {
-            // Create the SessionFactory from standard (hibernate.cfg.xml) 
-            // config file.
-            sessionFactory = new AnnotationConfiguration().configure().buildSessionFactory();
+            AnnotationConfiguration config = new AnnotationConfiguration();
+            config.configure();
+            config.setProperty("hibernate.connection.url", ConfiguracionLocal.requerida("NOVELA_DB_URL"));
+            config.setProperty("hibernate.connection.username", ConfiguracionLocal.requerida("NOVELA_DB_USER"));
+            config.setProperty("hibernate.connection.password", ConfiguracionLocal.requerida("NOVELA_DB_PASSWORD"));
+            sessionFactory = config.buildSessionFactory();
         } catch (Throwable ex) {
-            // Log the exception. 
-            System.err.println("Initial SessionFactory creation failed." + ex);
             throw new ExceptionInInitializerError(ex);
         }
     }
